@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igreja Pro</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Ajuste para esconder as telas que não estão ativas */
+        .app-screen { display: none; }
+        .app-screen.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800 pb-20">
+
+    <div id="screen-login" class="app-screen active min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-blue-600 to-indigo-900">
+        <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md text-center">
+            <div class="w-20 h-20 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4 text-indigo-600 text-3xl">
+                <i class="fa-solid fa-church"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-1">Igreja Pro</h2>
+            <p class="text-sm text-gray-500 mb-6">Seja bem-vindo à nossa comunidade</p>
+            
+            <form onsubmit="handleLogin(event)" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">E-mail</label>
+                    <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="seu@email.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Senha</label>
+                    <input type="password" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="••••••••">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg transition duration-200">
+                    Entrar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-main-content" class="hidden">
+        
+        <header class="bg-white shadow-sm sticky top-0 z-50 px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2 text-indigo-600 font-bold text-xl">
+                <i class="fa-solid fa-church"></i>
+                <span>Igreja Pro</span>
+            </div>
+            <button onclick="logout()" class="text-gray-500 hover:text-red-500 text-lg">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </header>
+
+        <main class="max-w-md mx-auto p-4 space-y-6">
+
+            <section id="screen-home" class="app-screen active space-y-4">
+                <div class="bg-indigo-600 text-white p-6 rounded-2xl shadow-md">
+                    <h3 class="text-xl font-bold">Olá, Irmão(ã)!</h3>
+                    <p class="text-indigo-100 text-sm mt-1">"O Senhor é o meu pastor, nada me faltará." - Salmo 23:1</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="navigateTo('screen-cultos')" class="bg-white p-4 rounded-xl shadow-xs text-center hover:bg-gray-5">
+                        <i class="fa-solid fa-calendar-days text-indigo-500 text-2xl mb-2"></i>
+                        <span class="block text-sm font-medium">Cultos</span>
+                    </button>
+                    <button onclick="navigateTo('screen-avisos')" class="bg-white p-4 rounded-xl shadow-xs text-center hover:bg-gray-5">
+                        <i class="fa-solid fa-bullhorn text-amber-500 text-2xl mb-2"></i>
+                        <span class="block text-sm font-medium">Avisos</span>
+                    </button>
+                </div>
+            </section>
+
+            <section id="screen-cultos" class="app-screen space-y-4">
+                <h3 class="text-xl font-bold text-gray-900"><i class="fa-solid fa-calendar-days text-indigo-600 mr-2"></i>Nossos Cultos</h3>
+                <div class="space-y-3">
+                    <div class="bg-white p-4 rounded-xl shadow-xs border-l-4 border-indigo-500">
+                        <h4 class="font-bold">Culto de Celebração</h4>
+                        <p class="text-sm text-gray-500">Domingo às 18h00</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-xs border-l-4 border-indigo-500">
+                        <h4 class="font-bold">Culto de Ensino e Oração</h4>
+                        <p class="text-sm text-gray-500">Quarta-feira às 19h30</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-xs border-l-4 border-indigo-500">
+                        <h4 class="font-bold">Reunião de Jovens</h4>
+                        <p class="text-sm text-gray-500">Sábado às 20h00</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-avisos" class="app-screen space-y-4">
+                <h3 class="text-xl font-bold text-gray-900"><i class="fa-solid fa-bullhorn text-amber-500 mr-2"></i>Mural de Avisos</h3>
+                <div class="space-y-3">
+                    <div class="bg-white p-4 rounded-xl shadow-xs">
+                        <span class="text-xs bg-amber-100 text-amber-800 font-semibold px-2.5 py-0.5 rounded-full">Urgente</span>
+                        <h4 class="font-bold mt-2">Retiro de Jovens 2026</h4>
+                        <p class="text-sm text-gray-600 mt-1">Inscrições abertas na secretaria. Vagas limitadas!</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-xs">
+                        <span class="text-xs bg-green-100 text-green-800 font-semibold px-2.5 py-0.5 rounded-full">Ação Social</span>
+                        <h4 class="font-bold mt-2">Arrecadação de Alimentos</h4>
+                        <p class="text-sm text-gray-600 mt-1">Traga 1kg de alimento não perecível no próximo domingo.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-pregacoes" class="app-screen space-y-4">
+                <h3 class="text-xl font-bold text-gray-900"><i class="fa-solid fa-video text-red-500 mr-2"></i>Pregações recentes</h3>
+                <div class="space-y-4">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-xs">
+                        <div class="bg-gray-300 h-40 flex items-center justify-center text-gray-600">
+                            <i class="fa-regular fa-circle-play text-4xl"></i>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-bold text-md">Vivendo por Fé no Novo Ano</h4>
+                            <p class="text-xs text-gray-500">Pastor Antônio Silva • 45 min</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-musicas" class="app-screen space-y-4">
+                <h3 class="text-xl font-bold text-gray-900"><i class="fa-solid fa-music text-green-500 mr-2"></i>Playlist de Louvores</h3>
+                <div class="bg-white rounded-xl shadow-xs divide-y divide-gray-100">
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-sm">Grandioso És Tu</h4>
+                            <p class="text-xs text-gray-500">Ministério de Louvor IP</p>
+                        </div>
+                        <button class="text-indigo-600"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <div class="p-4 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-sm">Em Teus Braços</h4>
+                            <p class="text-xs text-gray-500">Laura Souguellis (Cover)</p>
+                        </div>
+                        <button class="text-indigo-600"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-dizimos" class="app-screen space-y-4">
+                <h3 class="text-xl font-bold text-gray-900"><i class="fa-solid fa-heart text-pink-500 mr-2"></i>Dízimos e Ofertas</h3>
+                <div class="bg-white p-6 rounded-xl shadow-xs text-center space-y-4">
+                    <p class="text-sm text-gray-600">Sua contribuição ajuda a manter a obra de Deus ativa em nossa comunidade.</p>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg border border-dashed border-gray-300">
+                        <span class="block text-xs uppercase font-bold text-gray-400 tracking-wider">Chave PIXCNPJ</span>
+                        <span class="block text-md font-mono font-bold text-gray-800 my-1">12.345.678/0001-99</span>
+                        <button onclick="alert('Chave PIX copiada!')" class="mt-2 text-xs text-indigo-600 font-semibold hover:underline">
+                            <i class="fa-regular fa-copy mr-1"></i> Copiar Chave
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="screen-contato" class="app-screen space-y-4">
+                <h3 class="text-xl font-bold text-gray-900"><i class="fa-solid fa-address-book text-blue-500 mr-2"></i>Fale Conosco</h3>
+                <div class="bg-white p-4 rounded-xl shadow-xs space-y-4">
+                    <p class="text-sm text-gray-600">Precisa de oração ou informações? Entre em contato por um de nossos canais oficiais.</p>
+                    <div class="space-y-2">
+                        <a href="https://wa.me/5500000000000" target="_blank" class="flex items-center space-x-3 bg-green-50 p-3 rounded-lg text-green-700 font-medium">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>WhatsApp da Igreja</span>
+                        </a>
+                        <a href="mailto:contato@igrejapro.com" class="flex items-center space-x-3 bg-blue-50 p-3 rounded-lg text-blue-700 font-medium">
+                            <i class="fa-regular fa-envelope text-xl"></i>
+                            <span>E-mail Secretaria</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg px-2 py-2 z-50">
+            <div class="max-w-md mx-auto flex justify-between text-gray-400">
+                <button onclick="navigateTo('screen-home')" class="nav-btn flex flex-col items-center flex-1 text-indigo-600">
+                    <i class="fa-solid fa-house text-lg"></i>
+                    <span class="text-[10px] mt-0.5 font-medium">Início</span>
+                </button>
+                <button onclick="navigateTo('screen-cultos')" class="nav-btn flex flex-col items-center flex-1">
+                    <i class="fa-solid fa-calendar-days text-lg"></i>
+                    <span class="text-[10px] mt-0.5 font-medium">Cultos</span>
+                </button>
+                <button onclick="navigateTo('screen-pregacoes')" class="nav-btn flex flex-col items-center flex-1">
+                    <i class="fa-solid fa-video text-lg"></i>
+                    <span class="text-[10px] mt-0.5 font-medium">Pregações</span>
+                </button>
+                <button onclick="navigateTo('screen-musicas')" class="nav-btn flex flex-col items-center flex-1">
+                    <i class="fa-solid fa-music text-lg"></i>
+                    <span class="text-[10px] mt-0.5 font-medium">Músicas</span>
+                </button>
+                <button onclick="navigateTo('screen-dizimos')" class="nav-btn flex flex-col items-center flex-1">
+                    <i class="fa-solid fa-heart text-lg"></i>
+                    <span class="text-[10px] mt-0.5 font-medium">Ofertas</span>
+                </button>
+                <button onclick="navigateTo('screen-contato')" class="nav-btn flex flex-col items-center flex-1">
+                    <i class="fa-solid fa-address-book text-lg"></i>
+                    <span class="text-[10px] mt-0.5 font-medium">Contato</span>
+                </button>
+            </div>
+        </nav>
+
+    </div>
+
+    <script>
+        // Função para simular o Login
+        function handleLogin(event) {
+            event.preventDefault(); // Evita recarregar a página
+            document.getElementById('screen-login').classList.remove('active');
+            document.getElementById('app-main-content').classList.remove('hidden');
+            navigateTo('screen-home');
+        }
+
+        // Função para simular o Logout
+        function logout() {
+            document.getElementById('app-main-content').classList.add('hidden');
+            document.getElementById('screen-login').classList.add('active');
+        }
+
+        // Função do Menu de Navegação (Troca de Telas)
+        function navigateTo(screenId) {
+            // Esconde todas as telas internas do app
+            const screens = document.querySelectorAll('main .app-screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+
+            // Mostra a tela selecionada
+            document.getElementById(screenId).classList.add('active');
+
+            // Atualiza a cor dos botões do menu inferior para destacar o ativo
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => {
+                if(btn.getAttribute('onclick').includes(screenId)) {
+                    btn.classList.add('text-indigo-600');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    btn.classList.remove('text-indigo-600');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+            
+            // Rola automaticamente para o topo ao mudar de tela
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
